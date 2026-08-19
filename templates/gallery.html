@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gallery | Spurti Technologies
+{% endblock %}
+{% block meta_description %}
+View the Spurti Technologies gallery featuring scientific instruments, installations, technical support and company activities.
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     GALLERY HEADER
+========================= -->
+
+<section class="gallery-header">
+
+    <div class="container text-center">
+
+        <span class="gallery-label">
+            GALLERY
+        </span>
+
+        <h1>
+            Spurti Technologies Gallery
+        </h1>
+
+        <p>
+            Explore our products, laboratory instruments,
+            installations and company activities.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     GALLERY SECTION
+========================= -->
+
+<section class="gallery-section">
+
+    <div class="container">
+
+
+        <!-- =========================
+             FILTER BUTTONS
+        ========================== -->
+
+        <div class="gallery-filters">
+
+            <button
+                class="gallery-filter-btn active"
+                data-gallery-filter="all"
+                type="button"
+            >
+                All
+            </button>
+
+
+            <button
+                class="gallery-filter-btn"
+                data-gallery-filter="products"
+                type="button"
+            >
+                Products
+            </button>
+
+
+            <button
+                class="gallery-filter-btn"
+                data-gallery-filter="installations"
+                type="button"
+            >
+                Installations
+            </button>
+
+
+            <button
+                class="gallery-filter-btn"
+                data-gallery-filter="events"
+                type="button"
+            >
+                Events
+            </button>
+
+
+            <button
+                class="gallery-filter-btn"
+                data-gallery-filter="company"
+                type="button"
+            >
+                Company
+            </button>
+
+        </div>
+
+
+
+        <!-- =========================
+             GALLERY GRID
+        ========================== -->
+
+        <div class="row g-4" id="galleryGrid">
+
+
+            {% for item in gallery_items %}
+
+
+            <div
+                class="col-md-6 col-lg-4 gallery-item"
+                data-gallery-category="{{ item.filter }}"
+            >
+
+
+                <div class="gallery-card">
+
+
+                    <!-- IMAGE -->
+
+                    <div class="gallery-image">
+
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='images/gallery/' + item.image
+                            ) }}"
+                            alt="{{ item.title }}"
+                            class="gallery-lightbox-image"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+
+                        <!-- IMAGE FALLBACK -->
+
+                        <div class="gallery-image-fallback">
+
+                            <i class="bi bi-image"></i>
+
+                            <span>
+                                Photo Coming Soon
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CARD INFORMATION -->
+
+                    <div class="gallery-card-info">
+
+                        <h3>
+                            {{ item.title }}
+                        </h3>
+
+                        <p>
+                            {{ item.category }}
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     GALLERY LIGHTBOX
+========================= -->
+
+<div
+    class="gallery-lightbox"
+    id="galleryLightbox"
+>
+
+
+    <!-- CLOSE BUTTON -->
+
+    <button
+        class="gallery-lightbox-close"
+        id="galleryLightboxClose"
+        type="button"
+        aria-label="Close image"
+    >
+
+        <i class="bi bi-x-lg"></i>
+
+    </button>
+
+
+<button
+    class="gallery-lightbox-nav gallery-lightbox-prev"
+    id="galleryLightboxPrev"
+    type="button"
+    aria-label="Previous image"
+>
+    <i class="bi bi-chevron-left"></i>
+</button>
+
+<button
+    class="gallery-lightbox-nav gallery-lightbox-next"
+    id="galleryLightboxNext"
+    type="button"
+    aria-label="Next image"
+>
+    <i class="bi bi-chevron-right"></i>
+</button>
+    <!-- FULL IMAGE -->
+
+    <img
+        src=""
+        alt=""
+        id="galleryLightboxImage"
+    >
+
+
+
+    <!-- IMAGE CAPTION -->
+
+    <p id="galleryLightboxCaption"></p>
+
+
+</div>
+
+
+{% endblock %}

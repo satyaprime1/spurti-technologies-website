@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}Spurti Technologies{% endblock %}</title>
+    <meta
+    name="description"
+    content="{% block meta_description %}Spurti Technologies supplies laboratory, scientific, analytical and water testing instruments in Hyderabad, India.{% endblock %}"
+>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Our CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <!-- Favicon -->
+<link
+    rel="icon"
+    type="image/png"
+    href="{{ url_for('static', filename='images/logo.png') }}"
+>
+  </head>
+
+  <body>
+    <!-- =========================
+     NAVBAR
+========================= -->
+
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white sticky-top custom-navbar"
+    >
+      <div class="container">
+        <!-- Brand -->
+        <a
+          class="navbar-brand d-flex align-items-center"
+          href="{{ url_for('home') }}"
+        >
+          <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Spurti Technologies Logo"
+            class="navbar-logo"
+          />
+
+          <div class="ms-2 brand-text">
+            <div class="brand-name">Spurti Technologies</div>
+
+            <div class="brand-tagline">Laboratory & Scientific Instruments</div>
+          </div>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('home') }}"> Home </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('about') }}#about">
+                About
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('products') }}">
+                Products
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('gallery') }}"> Gallery </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('home') }}#contact">
+                Contact
+              </a>
+            </li>
+
+            <li class="nav-item ms-lg-3">
+              <a class="btn quote-btn" href="{{ url_for('home') }}#contact">
+                Request Quote
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    {% block content %} {% endblock %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Our JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+  <!-- =========================
+     FOOTER
+========================= -->
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+        <!-- =========================
+           COMPANY
+      ========================== -->
+
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <img
+              src="{{ url_for('static', filename='images/logo.png') }}"
+              alt="Spurti Technologies"
+              class="footer-logo"
+            />
+
+            <div>
+              <h3>Spurti Technologies</h3>
+              <span>Laboratory & Scientific Instruments</span>
+            </div>
+          </div>
+
+          <p class="footer-description">
+            Providing laboratory, scientific and water testing instruments with
+            reliable service and technical support since 2004.
+          </p>
+        </div>
+
+        <!-- =========================
+           QUICK LINKS
+      ========================== -->
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-title">Quick Links</h4>
+
+          <ul class="footer-links">
+            <li>
+              <a href="{{ url_for('home') }}"> Home </a>
+            </li>
+
+            <li>
+              <a href="{{ url_for('about') }}"> About Us </a>
+            </li>
+
+            <li>
+              <a href="{{ url_for('products') }}"> Products </a>
+            </li>
+
+            <li>
+              <a href="{{ url_for('home') }}#contact"> Contact </a>
+            </li>
+            <li>
+              <a href="{{ url_for('gallery') }}"> Gallery </a>
+            </li>
+
+            <li>
+              <a href="{{ url_for('admin_login') }}" class="footer-admin-link">
+                <i class="bi bi-shield-lock me-1"></i>
+                Admin
+              </a>
+            </li>
+          </ul>
+        </div>
+
+
+    
+        <!-- =========================
+     PRODUCTS
+========================= -->
+
+<!-- =========================
+     PRODUCTS
+========================= -->
+
+<div class="col-lg-3 col-md-6">
+
+    <h4 class="footer-title">
+        Products
+    </h4>
+
+    <ul class="footer-links">
+
+        <li>
+            <a href="{{ url_for('products', category='heating-equipment') }}">
+                Heating Equipment
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('products', category='water-testing') }}">
+                Water Testing
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('products', category='analytical-instruments') }}">
+                Analytical Instruments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('products', category='laboratory-equipment') }}">
+                Laboratory Equipment
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('products') }}">
+                View All Products
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+        <!-- =========================
+           CONTACT
+      ========================== -->
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Contact</h4>
+
+          <div class="footer-contact">
+            <!-- ADDRESS -->
+
+            <p>
+              <i class="bi bi-geo-alt"></i>
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                    H.no 5-5-35/288/2/NR.Plot <br>
+                    No.117  MythriNagar Colony,Kukatpally,<br>
+                    Medchal Dist,Hyderabad,<br>
+                    Telangana 500072
+              </a>
+            </p>
+
+            <!-- PHONE -->
+
+            <p>
+              <i class="bi bi-telephone"></i>
+
+              <a href="tel:+919390181109"> +91 93901 81109 </a>
+            </p>
+
+            <!-- WHATSAPP -->
+
+            <p>
+              <i class="bi bi-whatsapp"></i>
+
+              <a
+                href="https://wa.me/919390181109?text=Hello%20Spurti%20Technologies%2C%20I%20would%20like%20to%20enquire%20about%20a%20laboratory%20instrument."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Us
+              </a>
+            </p>
+
+            <!-- EMAIL -->
+
+            <p>
+              <i class="bi bi-envelope"></i>
+
+              <a href="mailto:spurti99@gmail.com"> spurti99@gmail.com </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================
+         FOOTER BOTTOM
+    ========================== -->
+
+      <div class="footer-bottom">
+        <p>
+          &copy;
+          <span id="currentYear"></span>
+          Spurti Technologies. All Rights Reserved.
+        </p>
+
+        <p class="footer-credit">
+          Designed & Developed for Spurti Technologies
+        </p>
+      </div>
+    </div>
+  </footer>
+</html>

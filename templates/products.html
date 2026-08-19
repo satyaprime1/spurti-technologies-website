@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Products | Spurti Technologies
+{% endblock %}
+
+
+{% block meta_description %}
+Explore laboratory, analytical, water testing, scientific, medical laboratory and imported instruments supplied by Spurti Technologies.
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     PRODUCTS HEADER
+========================= -->
+
+<section class="products-header">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            OUR PRODUCTS
+        </span>
+
+        <h1>
+            Laboratory & Scientific Instruments
+        </h1>
+
+        <p>
+            Explore our range of laboratory, analytical,
+            water testing, scientific and specialized instruments.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     IMPORTED PRODUCTS
+========================= -->
+
+<section class="imported-products-section">
+
+    <div class="container">
+
+        <div class="imported-products-card">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-8">
+
+                    <span class="section-label">
+                        INTERNATIONAL SOURCING
+                    </span>
+
+                    <h2>
+                        Imported Laboratory & Scientific Instruments
+                    </h2>
+
+                    <p>
+                        Spurti Technologies supplies a range of imported
+                        laboratory, analytical, water testing and scientific
+                        instruments sourced internationally to meet diverse
+                        laboratory and industrial requirements.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <a
+                        href="#productGrid"
+                        class="btn hero-primary-btn"
+                    >
+                        Explore Products
+
+                        <i class="bi bi-arrow-down ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRODUCT CATALOG
+========================= -->
+
+<section class="product-catalog">
+
+    <div class="container">
+
+
+        <!-- =========================
+             SEARCH
+        ========================== -->
+
+        <div class="product-search">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search products..."
+                autocomplete="off"
+                aria-label="Search products"
+            >
+
+        </div>
+
+
+        <!-- =========================
+             PRODUCT FILTERS
+        ========================== -->
+
+        <div class="product-filters">
+
+            <button
+                class="filter-btn active"
+                data-filter="all"
+                type="button"
+            >
+                All Products
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="heating-equipment"
+                type="button"
+            >
+                Heating Equipment
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="water-testing"
+                type="button"
+            >
+                Water Testing
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="photometry"
+                type="button"
+            >
+                Photometry
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="benchtop"
+                type="button"
+            >
+                Benchtop Meters
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="spectrophotometer"
+                type="button"
+            >
+                Spectrophotometers
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="conductivity"
+                type="button"
+            >
+                Conductivity Meters
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="pool-testing"
+                type="button"
+            >
+                Pool Testing
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="analytical-instruments"
+                type="button"
+            >
+                Analytical Instruments
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="laboratory-equipment"
+                type="button"
+            >
+                Laboratory Equipment
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="scientific-instruments"
+                type="button"
+            >
+                Scientific Instruments
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="medical-laboratory"
+                type="button"
+            >
+                Medical Laboratory
+            </button>
+
+
+            <button
+                class="filter-btn"
+                data-filter="gas-detection"
+                type="button"
+            >
+                Gas Detection
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             RESULTS COUNT
+        ========================== -->
+
+        <div class="product-results-bar">
+
+            <p>
+                Showing
+                <strong id="visibleProductCount">
+                    {{ products|length }}
+                </strong>
+                products
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             PRODUCT GRID
+        ========================== -->
+
+        <div
+            class="row g-4"
+            id="productGrid"
+        >
+
+            {% for slug, product in products.items() %}
+
+            <div
+    class="col-md-6 col-lg-4 product-item"
+    data-category="{{ product.filter }}"
+    data-name="{{ product.name|lower }}"
+    data-search="{{ (
+        product.name ~ ' ' ~
+        product.category ~ ' ' ~
+        product.description
+    )|lower }}"
+>
+
+                <div class="product-card">
+
+
+                    <!-- PRODUCT IMAGE -->
+
+                    <div class="product-image">
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='images/products/' ~ product.image
+                            ) }}"
+
+                            alt="{{ product.name }}"
+
+                            loading="lazy"
+
+                            data-fallback="{{ url_for(
+                                'static',
+                                filename='images/product-placeholder.png'
+                            ) }}"
+
+                            onerror="this.onerror=null; this.src=this.dataset.fallback;"
+                        >
+
+                    </div>
+
+
+                    <!-- PRODUCT CONTENT -->
+
+                    <div class="product-content">
+
+                        <span class="product-category">
+                            {{ product.category }}
+                        </span>
+
+                        <h3>
+                            {{ product.name }}
+                        </h3>
+
+                        <p>
+                            {{ product.description }}
+                        </p>
+
+
+                        <a
+                            href="{{ url_for(
+                                'product_detail',
+                                slug=slug
+                            ) }}"
+                            class="product-link"
+                        >
+
+                            View Product
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =========================
+             NO PRODUCTS FOUND
+        ========================== -->
+
+        <div
+            id="noProducts"
+            class="no-products"
+        >
+
+            <i class="bi bi-search"></i>
+
+            <h3>
+                No products found
+            </h3>
+
+            <p>
+                Try another product name or category.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+{% endblock %}

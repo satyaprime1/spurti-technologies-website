@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ product.name }} | Spurti Technologies
+{% endblock %}
+
+{% block meta_description %}
+{{ product.description }}
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     PRODUCT DETAIL
+========================= -->
+
+<section class="product-detail-section">
+
+    <div class="container">
+
+
+        <!-- =========================
+             BREADCRUMB
+        ========================== -->
+
+        <div class="product-breadcrumb">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <a href="{{ url_for('products') }}">
+                Products
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <span>
+                {{ product.name }}
+            </span>
+
+        </div>
+
+
+
+        <!-- =========================
+             PRODUCT MAIN
+        ========================== -->
+
+        <div class="row align-items-center g-5">
+
+
+            <!-- =========================
+                 PRODUCT IMAGE
+            ========================== -->
+
+            <div class="col-lg-6">
+
+                <div class="detail-image-wrapper">
+
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/products/' ~ product.image
+                        ) }}"
+
+                        alt="{{ product.name }}"
+
+                        data-fallback="{{ url_for(
+                            'static',
+                            filename='images/product-placeholder.png'
+                        ) }}"
+
+                        onerror="
+                            this.onerror=null;
+                            this.src=this.dataset.fallback;
+                        "
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 PRODUCT INFORMATION
+            ========================== -->
+
+            <div class="col-lg-6">
+
+
+                <!-- CATEGORY -->
+
+                <span class="product-detail-category">
+                    {{ product.category }}
+                </span>
+
+
+                <!-- PRODUCT NAME -->
+
+                <h1 class="product-detail-title">
+                    {{ product.name }}
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="product-detail-description">
+                    {{ product.description }}
+                </p>
+
+
+
+                <!-- =========================
+                     BENEFITS
+                ========================== -->
+
+                <div class="product-benefits">
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Reliable Performance
+                    </div>
+
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Suitable for Laboratory & Industrial Applications
+                    </div>
+
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Technical Support Available
+                    </div>
+
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Product Guidance Available
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================
+                     ACTION BUTTONS
+                ========================== -->
+
+                <div class="product-detail-buttons">
+
+
+                    <!-- REQUEST QUOTE -->
+
+                    <a
+                        href="{{ url_for('home') }}?product={{ product.name|urlencode }}#contact"
+                        class="btn hero-primary-btn"
+                    >
+
+                        Request a Quote
+
+                        <i class="bi bi-send ms-2"></i>
+
+                    </a>
+
+
+                    <!-- CALL -->
+
+                    <a
+                        href="tel:+919390181109"
+                        class="btn back-products-btn"
+                    >
+
+                        <i class="bi bi-telephone me-2"></i>
+
+                        Call Us
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- SECONDARY LINK -->
+
+                <div class="mt-3">
+
+                    <a
+                        href="{{ url_for('products') }}"
+                        class="product-back-link"
+                    >
+
+                        <i class="bi bi-arrow-left me-2"></i>
+
+                        Back to All Products
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRODUCT SPECIFICATIONS
+========================= -->
+
+{% if product.get('specifications') %}
+
+<section class="product-specifications-section">
+
+    <div class="container">
+
+        <div class="specifications-wrapper">
+
+            <div class="specifications-header">
+
+                <span class="section-label">
+                    PRODUCT DETAILS
+                </span>
+
+                <h2>
+                    Technical Specifications
+                </h2>
+
+                <p>
+                    Technical information for {{ product.name }}.
+                </p>
+
+            </div>
+
+            <div class="specifications-table">
+
+                {% for label, value in product.specifications.items() %}
+
+                <div class="specification-row">
+
+                    <div class="specification-label">
+                        {{ label }}
+                    </div>
+
+                    <div class="specification-value">
+                        {{ value }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+<!-- =========================
+     PRODUCT ENQUIRY CTA
+========================= -->
+
+<section class="product-enquiry-section">
+
+    <div class="container">
+
+        <div class="product-enquiry-card">
+
+            <div class="row align-items-center g-4">
+
+
+                <div class="col-lg-8">
+
+                    <span class="section-label">
+                        NEED MORE INFORMATION?
+                    </span>
+
+                    <h2>
+                        Interested in {{ product.name }}?
+                    </h2>
+
+                    <p>
+                        Contact Spurti Technologies for product information,
+                        availability, technical guidance and quotation assistance.
+                    </p>
+
+                </div>
+
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <a
+                        href="{{ url_for('home') }}?product={{ product.name|urlencode }}#contact"
+                        class="btn hero-primary-btn"
+                    >
+
+                        Send Enquiry
+
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     RELATED PRODUCTS
+========================= -->
+
+{% if related_products %}
+
+<section class="related-products-section">
+
+    <div class="container">
+
+        <div class="related-products-header text-center">
+
+            <span class="section-label">
+                YOU MAY ALSO LIKE
+            </span>
+
+            <h2>
+                Related Products
+            </h2>
+
+            <p>
+                Explore more products from the
+                {{ product.category }} category.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for related in related_products %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="product-card">
+
+
+                    <!-- IMAGE -->
+
+                    <div class="product-image">
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='images/products/' ~ related.image
+                            ) }}"
+
+                            alt="{{ related.name }}"
+
+                            loading="lazy"
+
+                            data-fallback="{{ url_for(
+                                'static',
+                                filename='images/product-placeholder.png'
+                            ) }}"
+
+                            onerror="
+                                this.onerror=null;
+                                this.src=this.dataset.fallback;
+                            "
+                        >
+
+                    </div>
+
+
+                    <!-- CONTENT -->
+
+                    <div class="product-content">
+
+                        <span class="product-category">
+                            {{ related.category }}
+                        </span>
+
+                        <h3>
+                            {{ related.name }}
+                        </h3>
+
+                        <p>
+                            {{ related.description }}
+                        </p>
+
+                        <a
+                            href="{{ url_for(
+                                'product_detail',
+                                slug=related.slug
+                            ) }}"
+                            class="product-link"
+                        >
+                            View Product
+
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

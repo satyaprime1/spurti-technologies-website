@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Login | Spurti Technologies
+{% endblock %}
+
+
+{% block content %}
+
+<section class="admin-login-section">
+
+    <div class="container">
+
+        <div class="admin-login-card">
+
+            <div class="admin-login-icon">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
+            <h1>Admin Login</h1>
+
+            <p>
+                Sign in to manage customer quote requests.
+            </p>
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="alert alert-{{ category }}"
+                             role="alert">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <form method="POST"
+      action="{{ url_for('admin_login') }}">
+
+    <!-- CSRF Protection -->
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        placeholder="Enter username"
+                        required>
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter password"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn admin-login-btn">
+
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                    Login
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
